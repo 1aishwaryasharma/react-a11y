@@ -1,8 +1,8 @@
 {
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "^6.0.0",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "name": "react-a11y-monorepo",
   "private": true,
