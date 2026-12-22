@@ -9,6 +9,7 @@
   "scripts": {
     "build": "tsc -b packages/core packages/rules-web packages/rules-native packages/cli",
     "clean": "rm -rf packages/*/dist packages/*/tsconfig.tsbuildinfo",
+    "consumer-test": "node scripts/consumer-test.mjs",
     "field-test": "node scripts/field-test.mjs",
     "rn-drift": "node scripts/rn-drift.mjs",
     "test": "vitest run"

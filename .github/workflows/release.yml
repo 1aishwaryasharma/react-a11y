@@ -18,7 +18,7 @@ jobs:
     name: Publish to npm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -38,6 +38,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - run: npm run consumer-test
 
       # Dependency order. A version already on npm is skipped, so a rerun after
       # a partial failure publishes only what is missing.
@@ -73,3 +74,12 @@ jobs:
         run: |
           git tag -f v1 "$GITHUB_SHA"
           git push -f origin v1
+
+      # Last, so a slow registry cannot hold back the release or the v1 tag.
+      - name: Install the published version in a clean project and scan
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if node scripts/consumer-test.mjs --npm "$VERSION"; then exit 0; fi
+            sleep 30
+          done
+          exit 1

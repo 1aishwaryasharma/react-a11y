@@ -35,3 +35,10 @@ works instead.
    ```
 
 A rerun after a partial failure skips the packages already on npm.
+
+The workflow ends by installing the new version from npm into an empty project
+and scanning with it. To repeat that check by hand:
+
+```sh
+npm run consumer-test -- --npm 0.6.0
+```
