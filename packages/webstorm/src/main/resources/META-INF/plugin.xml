@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>com.aishware.react-a11y</id>
   <name>react-a11y</name>
-  <vendor url="https://github.com/1aishwaryasharma" email="1aishwaryasharma@proton.me">aishwaryasharma</vendor>
+  <vendor url="https://github.com/1aishwaryasharma">aishwaryasharma</vendor>
 
   <description><![CDATA[
     <p>Inline WCAG 2.2 accessibility diagnostics and quick fixes for React and React Native,

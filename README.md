@@ -263,4 +263,10 @@ React Native release (weekly in CI).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Bundled and derived third-party material, including TypeScript
+and the Tailwind CSS color palettes, is listed with its licenses in
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+This is an independent project. It is not affiliated with or endorsed by Meta,
+the React team, Tailwind Labs, or the older
+[`react-a11y`](https://github.com/reactjs/react-a11y) runtime checker.
