@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Install the packed packages in a clean project and scan
+        run: npm run consumer-test
       - name: VS Code extension — typecheck, bundle, and package
         run: npm run package -w packages/vscode
       - name: Dogfood — scan the example projects

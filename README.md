@@ -144,7 +144,7 @@ workspace package's binding is picked up when you scan the repository root.
 Every run prints what it decided:
 
 ```
-react-a11y v0.5.0 — platform: native — tailwind: nativewind ^4.1.0 (rem 14, palette v3) — 5011 files scanned in 2523ms
+react-a11y v0.6.0 — platform: native — tailwind: nativewind ^4.1.0 (rem 14, palette v3) — 5011 files scanned in 2523ms
 ```
 
 Tune it with the `tailwind` config key:
@@ -203,7 +203,7 @@ The repository includes a composite action:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: 1aishwaryasharma/react-a11y@v0.5.0
+- uses: 1aishwaryasharma/react-a11y@v0.6.0
   with:
     fail-on: serious
     path: .
@@ -263,4 +263,10 @@ React Native release (weekly in CI).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Bundled and derived third-party material, including TypeScript
+and the Tailwind CSS color palettes, is listed with its licenses in
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+This is an independent project. It is not affiliated with or endorsed by Meta,
+the React team, Tailwind Labs, or the older
+[`react-a11y`](https://github.com/reactjs/react-a11y) runtime checker.
