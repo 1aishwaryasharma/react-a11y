@@ -3,10 +3,7 @@
 All packages share one version. Pushing a `vX.Y.Z` tag runs
 `.github/workflows/release.yml`, which tests the tagged commit, publishes the
 four npm packages with provenance, creates the GitHub release from the
-changelog, and moves the `v1` action tag. The VS Code extension and the
-JetBrains plugin are published by hand: see
-[publishing-vscode.md](publishing-vscode.md) and
-[publishing-webstorm.md](publishing-webstorm.md).
+changelog, and moves the `v1` action tag.
 
 ## One-time npm setup
 
@@ -22,12 +19,11 @@ works instead.
 ## Cutting a release
 
 1. Bump every package to the new version: the `package.json` files (including
-   the `@aishware/*` dependency ranges), `packages/webstorm/build.gradle.kts`,
-   the `version` default in `action.yml`, and the version shown in the READMEs
-   and publishing docs. `release-versions.test.ts` fails if any of them
-   disagree.
+   the `@aishware/*` dependency ranges), the `version` default in
+   `action.yml`, and the version shown in the READMEs.
+   `release-versions.test.ts` fails if any of them disagree.
 2. Move `[Unreleased]` in `CHANGELOG.md` under a dated heading for the
-   version, and add entries to the VS Code and JetBrains changelogs.
+   version.
 3. Merge, then tag the merge commit and push the tag:
 
    ```sh

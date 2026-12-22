@@ -17,8 +17,5 @@
   "version": "0.6.0",
   "workspaces": [
     "packages/*"
-  ],
-  "overrides": {
-    "minimatch@^10": "^11.0.8"
-  }
+  ]
 }

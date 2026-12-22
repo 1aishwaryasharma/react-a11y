@@ -34,7 +34,7 @@ published, so this release also carries everything listed under 0.5.0.
   regions, each with an optional rule list and `-- reason`. They work in `//`,
   `/* */` and JSX `{/* */}` comments and apply to cross-file findings too.
 - A `rules` key in the config that names no react-a11y rule prints a warning
-  (CLI and VS Code) instead of being silently ignored: a jsx-a11y or
+  instead of being silently ignored: a jsx-a11y or
   react-native-a11y rule is pointed at its ESLint plugin, and a typo gets the
   nearest rule id.
 
@@ -79,12 +79,18 @@ published, so this release also carries everything listed under 0.5.0.
   `__mocks__/`, `__fixtures__/`, `e2e/`, `storybook/`). On
   bluesky-social/social-app this removed 23 of 24 critical findings, all from
   e2e controls and Storybook screens. `ignore` adds to the defaults;
-  `"defaultIgnores": false` turns them off. The CLI, `--stdin` and the VS Code
-  extension share one matcher.
+  `"defaultIgnores": false` turns them off. Project scans and
+  `--stdin` share one matcher.
 - Built and tested with TypeScript 6 and Vitest 4. The core and native rule
   packages accept `typescript` `^5.6.0 || ^6.0.0`; TypeScript 7 (the native
   compiler) is not supported yet.
-- Dependabot keeps npm, GitHub Actions and Gradle dependencies current.
+- Dependabot keeps npm and GitHub Actions dependencies current.
+
+### Removed
+
+- The VS Code extension and the WebStorm/JetBrains plugin. Use the CLI from a
+  terminal, CI or a coding agent instead; `--stdin` remains for anyone building
+  an editor integration.
 
 ### Security
 
