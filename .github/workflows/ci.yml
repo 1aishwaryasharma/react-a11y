@@ -26,30 +26,8 @@ jobs:
       - run: npm test
       - name: Install the packed packages in a clean project and scan
         run: npm run consumer-test
-      - name: VS Code extension — typecheck, bundle, and package
-        run: npm run package -w packages/vscode
       - name: Dogfood — scan the example projects
         run: |
           node packages/cli/dist/index.js examples/web-demo --fail-on none
           node packages/cli/dist/index.js examples/native-demo --fail-on none
           node packages/cli/dist/index.js examples/native-violations --fail-on none
-
-  webstorm-plugin:
-    runs-on: ubuntu-latest
-    name: JetBrains plugin
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 22
-          cache: npm
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - run: npm ci
-      - run: npm run build
-      - name: Build plugin distribution
-        run: ./gradlew buildPlugin --no-daemon
-        working-directory: packages/webstorm

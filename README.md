@@ -218,13 +218,30 @@ number, so moving code does not bring a known finding back. The run reports
 how many entries are no longer found; `--update-baseline` prunes them. A
 missing baseline file is an error, never an empty baseline.
 
-## Editor integrations
+## Use with coding agents
 
-- [VS Code extension](packages/vscode)
-- [WebStorm and JetBrains plugin](packages/webstorm)
+A coding agent can run the CLI after it edits UI code and fix what it finds.
+Add this to the project's `AGENTS.md` or `CLAUDE.md`:
 
-Both integrations provide live diagnostics and safe quick fixes. Project-wide
-checks remain available through their workspace or project scan commands.
+```md
+## Accessibility
+
+After changing React or React Native UI code, run:
+
+    npx @aishware/react-a11y . --changed --format json
+
+- Fix the findings your change introduced, then run it again.
+- Do not suppress a finding to make the check pass. If one is a false positive,
+  use `react-a11y-disable-next-line <rule> -- <reason>` and say so in your summary.
+- Before finishing, run `npx @aishware/react-a11y . --format json` once.
+  `--changed` skips web checks that span files, such as matching labels to inputs.
+- A clean run does not prove the UI is accessible. List what still needs a
+  manual check, such as focus movement or screen-reader output.
+```
+
+On a codebase with existing findings, record a [baseline](#github-actions) and
+add `--baseline a11y-baseline.json` to both commands so the agent only sees new
+ones.
 
 ## Limitations
 
@@ -242,8 +259,6 @@ scanner.
 - [`@aishware/react-a11y-rules-native`](packages/rules-native): React Native
   and Expo rules
 - [`@aishware/react-a11y-rules-web`](packages/rules-web): React web rules
-- [`packages/vscode`](packages/vscode): VS Code extension
-- [`packages/webstorm`](packages/webstorm): JetBrains plugin
 
 ## Development
 
@@ -263,8 +278,8 @@ React Native release (weekly in CI).
 
 ## License
 
-[MIT](LICENSE). Bundled and derived third-party material, including TypeScript
-and the Tailwind CSS color palettes, is listed with its licenses in
+[MIT](LICENSE). Bundled and derived third-party material, including the
+Tailwind CSS color palettes, is listed with its licenses in
 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 This is an independent project. It is not affiliated with or endorsed by Meta,

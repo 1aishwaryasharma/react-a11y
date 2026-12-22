@@ -25,7 +25,7 @@ export { createLabelForPass, formControlHasLabel } from './project/labels.js';
 /**
  * The project-wide passes the web pack runs (currently the cross-file label
  * resolution behind `form-control-has-label`). Single source of truth so the
- * CLI, VS Code, and any future consumer wire the same passes — the registered
+ * CLI and any other consumer wire the same passes — the registered
  * `formControlHasLabel` rule is a no-op without this.
  */
 export function webProjectPasses(config: A11yConfig): ProjectPass[] {

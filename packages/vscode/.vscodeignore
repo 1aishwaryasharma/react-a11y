@@ -1,5 +1,0 @@
-*.tsbuildinfo
-*.vsix
-node_modules/**
-src/**
-tsconfig.json

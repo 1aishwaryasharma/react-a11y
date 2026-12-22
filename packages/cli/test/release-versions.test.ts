@@ -10,11 +10,10 @@ const version = (JSON.parse(read('packages/cli/package.json')) as { version: str
 // copy must name that version or it points at nothing on npm.
 describe('release versions', () => {
   it('moves every package in lockstep', () => {
-    for (const pkg of ['package.json', 'packages/core', 'packages/rules-web', 'packages/rules-native', 'packages/vscode', 'packages/webstorm']) {
+    for (const pkg of ['package.json', 'packages/core', 'packages/rules-web', 'packages/rules-native']) {
       const file = pkg.endsWith('.json') ? pkg : `${pkg}/package.json`;
       expect((JSON.parse(read(file)) as { version: string }).version, file).toBe(version);
     }
-    expect(read('packages/webstorm/build.gradle.kts')).toContain(`version = "${version}"`);
   });
 
   it('pins the action and the README to the released version', () => {

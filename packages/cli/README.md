@@ -170,7 +170,7 @@ import { webRules } from '@aishware/react-a11y-rules-web';
 const diagnostics = analyze({ code, filename: 'App.tsx', platform: 'web', rules: webRules });
 ```
 
-Full documentation, VS Code extension, and architecture:
+Full documentation and architecture:
 <https://github.com/1aishwaryasharma/react-a11y>
 
 ## License

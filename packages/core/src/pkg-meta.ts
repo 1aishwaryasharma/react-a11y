@@ -24,7 +24,7 @@ export function readPackageMeta(packageJsonUrl: URL | string): PackageMeta {
 
 /**
  * Like readPackageMeta, but safe when `import.meta.url` is unavailable
- * (e.g. the package was bundled to CJS for a VS Code extension) — the URL
+ * (e.g. the package was bundled to CJS for an editor extension) — the URL
  * construction itself is guarded, returning {} instead of throwing at
  * module load.
  */
