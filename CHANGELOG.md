@@ -5,7 +5,7 @@ All notable changes to this project are documented here. This project adheres to
 
 ## [Unreleased]
 
-## [0.6.0] — 2026-10-09
+## [0.6.0] — 2026-12-22
 
 The first npm release since 0.4.0. 0.5.0 was written up here but never
 published, so this release also carries everything listed under 0.5.0.
